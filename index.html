@@ -1,0 +1,394 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Chérie Accs — Elevate Your Daily Look ✨</title>
+  <meta name="description" content="Destinasi utama untuk menyempurnakan penampilanmu setiap hari. Koleksi aksesoris rambut estetik dan perhiasan kasual minimalis dirancang dengan cinta.">
+  <link rel="icon" type="image/svg+xml" href="/vite.svg" />
+  <link rel="stylesheet" href="/src/style.css">
+</head>
+<body>
+
+  <!-- Header & Navbar -->
+  <header class="header" id="main-header">
+    <div class="container navbar">
+      <a href="#" class="logo-container" id="nav-logo">
+        <span class="logo-text">Chérie Accs</span>
+        <span class="logo-sparkle">✨</span>
+      </a>
+      
+      <nav class="nav-links">
+        <a href="#" class="nav-link">Beranda</a>
+        <a href="#stylist-widget" class="nav-link">Stylist Helper</a>
+        <a href="#katalog" class="nav-link">Koleksi</a>
+        <a href="#story" class="nav-link">Tentang Kami</a>
+      </nav>
+      
+      <div class="nav-actions">
+        <button class="cart-icon-btn" id="open-cart-btn" aria-label="Buka Keranjang Belanja">
+          <svg class="cart-icon" viewBox="0 0 24 24">
+            <path d="M9 22a1 1 0 100-2 1 1 0 000 2zM20 22a1 1 0 100-2 1 1 0 000 2z" fill="currentColor"/>
+            <path d="M1 1h4l2.68 13.39a2 2 0 002 1.61h9.72a2 2 0 002-1.61L23 6H6" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" fill="none"/>
+          </svg>
+          <span class="cart-badge" id="cart-badge-count">0</span>
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <!-- Hero Section -->
+  <section class="hero-section" id="beranda">
+    <div class="container hero-grid">
+      <div class="hero-content">
+        <div class="hero-tag">Aksesoris & Perhiasan Kasual</div>
+        <h1 class="hero-title">Elevate Your <span>Daily Look</span></h1>
+        <p class="hero-desc">
+          Selamat datang di <strong>Chérie Accs</strong>, destinasi utama untuk menyempurnakan penampilanmu setiap hari. Kami menghadirkan koleksi jepitan estetik, bando elegan, hingga gelang dan kalung minimalis yang dirancang dengan penuh cinta dan kenyamanan maksimal harianmu.
+        </p>
+        <div class="hero-actions">
+          <a href="#katalog" class="btn btn-primary">Belanja Sekarang</a>
+          <a href="#stylist-widget" class="btn btn-secondary">Cari Gaya-mu</a>
+        </div>
+      </div>
+      <div class="hero-showcase">
+        <div class="hero-image-wrapper">
+          <img src="/hero_accessories.png" alt="Chérie Accs Premium Collection" class="hero-image" id="hero-img">
+        </div>
+        <div class="hero-badge">
+          <span class="hero-badge-title">Handpicked Quality</span>
+          <span class="hero-badge-text">Nyaman Dipakai Seharian</span>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Stylist Recommendation Widget Section -->
+  <section class="widget-section" id="stylist-widget">
+    <div class="container">
+      <div class="section-header">
+        <span class="section-tag">Interactive Assistant</span>
+        <h2 class="section-title">Temukan Sentuhan Kilau Manismu</h2>
+        <p class="section-desc">Pilih gaya rambut dan acaramu, biarkan virtual stylist Chérie merekomendasikan aksesoris yang paling cocok memancarkan aura cantikmu!</p>
+      </div>
+
+      <div class="widget-card">
+        <div class="widget-steps">
+          <!-- Step 1: Rambut -->
+          <div class="widget-step-item">
+            <h3 class="widget-step-title">
+              <span class="step-num">1</span>
+              Bagaimana gaya / panjang rambutmu saat ini?
+            </h3>
+            <div class="options-grid" id="hair-options">
+              <button class="option-btn active" data-value="panjang">
+                <span class="option-icon">💁‍♀️</span>
+                <span class="option-label">Panjang & Lebat</span>
+                <span class="option-sub">Butuh cengkeraman kuat</span>
+              </button>
+              <button class="option-btn" data-value="pendek">
+                <span class="option-icon">💇‍♀️</span>
+                <span class="option-label">Pendek / Sebahu</span>
+                <span class="option-sub">Butuh volume & aksen manis</span>
+              </button>
+            </div>
+          </div>
+
+          <!-- Step 2: Acara -->
+          <div class="widget-step-item">
+            <h3 class="widget-step-title">
+              <span class="step-num">2</span>
+              Ke mana kamu akan pergi hari ini? (Vibe Acara)
+            </h3>
+            <div class="options-grid" id="occasion-options">
+              <button class="option-btn active" data-value="casual">
+                <span class="option-icon">☕</span>
+                <span class="option-label">Casual Hangout</span>
+                <span class="option-sub">Santai, estetik, nyaman</span>
+              </button>
+              <button class="option-btn" data-value="date">
+                <span class="option-icon">🕯️</span>
+                <span class="option-label">Date Night</span>
+                <span class="option-sub">Romantis, manis, feminin</span>
+              </button>
+              <button class="option-btn" data-value="kerja">
+                <span class="option-icon">💼</span>
+                <span class="option-label">Kerja / Kuliah</span>
+                <span class="option-sub">Rapi, minimalis, profesional</span>
+              </button>
+              <button class="option-btn" data-value="pesta">
+                <span class="option-icon">✨</span>
+                <span class="option-label">Pesta / Kondangan</span>
+                <span class="option-sub">Mewah, elegan, berkilau</span>
+              </button>
+            </div>
+          </div>
+        </div>
+
+        <!-- Stylist Recommendation Results -->
+        <div class="rec-container" id="stylist-recommendation">
+          <div class="rec-header">
+            <span class="rec-badge">Stylist Recommendation</span>
+            <h3 class="rec-title" id="rec-title">Casual Romantic Vibe 🌸</h3>
+            <p class="rec-desc" id="rec-desc">Gaya santai yang tetap memancarkan aura manis...</p>
+          </div>
+          <div class="rec-products-grid" id="rec-products-list">
+            <!-- Dynamic recommended products will be rendered here -->
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Product Catalog Section -->
+  <section class="catalog-section" id="katalog">
+    <div class="container">
+      <div class="section-header">
+        <span class="section-tag">Koleksi Terpilih</span>
+        <h2 class="section-title">Temukan Kilau Manismu</h2>
+        <p class="section-desc">Pilihan terbaik aksesoris rambut estetik dan perhiasan minimalis untuk menyempurnakan daily look-mu.</p>
+      </div>
+
+      <!-- Filter Tabs -->
+      <div class="tabs-container" id="category-tabs">
+        <button class="tab-btn active" data-filter="all">Semua Koleksi</button>
+        <button class="tab-btn" data-filter="jepitan">Jepitan Estetik</button>
+        <button class="tab-btn" data-filter="bando">Bando Elegan</button>
+        <button class="tab-btn" data-filter="gelang">Gelang Minimalis</button>
+        <button class="tab-btn" data-filter="kalung">Kalung Manis</button>
+      </div>
+
+      <!-- Products Grid -->
+      <div class="products-grid" id="products-catalog-grid">
+        <!-- Rendered dynamically by main.js -->
+      </div>
+    </div>
+  </section>
+
+  <!-- Story & Promise Section -->
+  <section class="story-section" id="story">
+    <div class="container story-grid">
+      <div class="story-image-wrapper">
+        <img src="/hero_accessories.png" alt="Chérie Accs craftmanship" class="story-image" id="story-img">
+      </div>
+      <div class="story-content">
+        <span class="section-tag">Kisah Chérie</span>
+        <h2 class="story-title">Dirancang Dengan Penuh Cinta</h2>
+        <p class="story-text">
+          Bagi kami di <strong>Chérie Accs</strong>, aksesoris bukanlah sekadar pelengkap pakaian biasa, melainkan cara terbaik untuk memancarkan aura cantik, keanggunan alami, dan rasa percaya dirimu. 
+        </p>
+        <p class="story-text">
+          Setiap jepitan rambut, bando, gelang, dan kalung yang kami hadirkan telah dipilih dengan penuh ketelitian dan kasih sayang. Kami memastikan penggunaan material berkualitas tinggi yang tidak hanya tampak menawan secara estetika, namun juga terasa sangat nyaman dipakai beraktivitas seharian penuh.
+        </p>
+        
+        <div class="promise-list">
+          <div class="promise-item">
+            <span class="promise-title">Premium Material</span>
+            <span class="promise-desc">Material terpilih, aman untuk kulit sensitif dan tahan lama.</span>
+          </div>
+          <div class="promise-item">
+            <span class="promise-title">Carefully Curated</span>
+            <span class="promise-desc">Desain modern estetik ala Korean-styling yang memikat.</span>
+          </div>
+          <div class="promise-item">
+            <span class="promise-title">Daily Comfort</span>
+            <span class="promise-desc">Ergonomis, ringan, dan tidak membuat sakit saat dipakai seharian.</span>
+          </div>
+          <div class="promise-item">
+            <span class="promise-title">Beautiful Packaging</span>
+            <span class="promise-desc">Dikemas dengan manis, cocok untuk hadiah orang terkasih.</span>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Customer Reviews Section -->
+  <section class="reviews-section" id="reviews">
+    <div class="container">
+      <div class="section-header">
+        <span class="section-tag">Testimonial</span>
+        <h2 class="section-title">Apa Kata Mereka?</h2>
+        <p class="section-desc">Kisah bahagia dari mereka yang telah menyempurnakan penampilannya bersama Chérie Accs.</p>
+      </div>
+
+      <div class="reviews-grid">
+        <div class="review-card">
+          <div class="review-rating">⭐⭐⭐⭐⭐</div>
+          <p class="review-text">"Jedai Daisy-nya beneran kokoh banget! Rambutku tebel sering patah kalau pakai jepitan biasa, tapi pakai Chérie ini kuat banget dan ngga bikin sakit kepala. Warnanya juga aesthetic parah!"</p>
+          <div class="review-profile">
+            <div class="review-avatar">A</div>
+            <div class="review-info">
+              <h4>Amelia S.</h4>
+              <p>Jakarta</p>
+            </div>
+          </div>
+        </div>
+
+        <div class="review-card">
+          <div class="review-rating">⭐⭐⭐⭐⭐</div>
+          <p class="review-text">"Bando beludrunya super empuk! Dipakai dari pagi pas ngantor sampai sore nongkrong ngga kerasa tertekan di belakang kuping. Rekomen banget buat dipake daily."</p>
+          <div class="review-profile">
+            <div class="review-avatar">C</div>
+            <div class="review-info">
+              <h4>Clara D.</h4>
+              <p>Bandung</p>
+            </div>
+          </div>
+        </div>
+
+        <div class="review-card">
+          <div class="review-rating">⭐⭐⭐⭐⭐</div>
+          <p class="review-text">"Gelang Aurora rose gold-nya manis sekali, simple tapi kelihatan mewah banget. Aku pakai mandi beberapa kali sejauh ini warnanya masih aman banget berkilau."</p>
+          <div class="review-profile">
+            <div class="review-avatar">N</div>
+            <div class="review-info">
+              <h4>Nadia R.</h4>
+              <p>Surabaya</p>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Footer Section -->
+  <footer class="footer">
+    <div class="container footer-grid">
+      <div class="footer-brand">
+        <span class="footer-logo">Chérie Accs</span>
+        <p class="footer-desc">Destinasi utama menyempurnakan penampilanmu setiap hari dengan sentuhan kilau manis aksesoris rambut & perhiasan minimalis.</p>
+      </div>
+      <div>
+        <h3 class="footer-title">Navigasi</h3>
+        <ul class="footer-links">
+          <li><a href="#" class="footer-link">Beranda</a></li>
+          <li><a href="#stylist-widget" class="footer-link">Stylist Helper</a></li>
+          <li><a href="#katalog" class="footer-link">Koleksi Produk</a></li>
+          <li><a href="#story" class="footer-link">Tentang Chérie</a></li>
+        </ul>
+      </div>
+      <div>
+        <h3 class="footer-title">Hubungi Kami</h3>
+        <ul class="footer-links">
+          <li class="footer-link">📍 Jakarta, Indonesia</li>
+          <li class="footer-link">✉️ hello@cherieaccs.com</li>
+          <li class="footer-link">📞 +62 812-3456-789</li>
+        </ul>
+      </div>
+    </div>
+    <div class="container footer-bottom">
+      <p class="footer-copy">&copy; 2026 Chérie Accs. All rights reserved. Crafted with love.</p>
+      <div class="footer-socials">
+        <a href="#" class="social-link" aria-label="Instagram">IG</a>
+        <a href="#" class="social-link" aria-label="TikTok">TT</a>
+        <a href="#" class="social-link" aria-label="WhatsApp">WA</a>
+      </div>
+    </div>
+  </footer>
+
+  <!-- Shopping Cart Drawer -->
+  <div class="cart-drawer-overlay" id="cart-overlay"></div>
+  <div class="cart-drawer" id="cart-drawer">
+    <div class="cart-header">
+      <h3 class="cart-title">Keranjang Belanja 🛍️</h3>
+      <button class="close-drawer-btn" id="close-cart-btn" aria-label="Tutup Keranjang">
+        <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+          <path d="M18 6L6 18M6 6l12 12" stroke-linecap="round" stroke-linejoin="round"/>
+        </svg>
+      </button>
+    </div>
+    
+    <div class="cart-items" id="cart-items-container">
+      <!-- Cart items rendered dynamically by main.js -->
+    </div>
+    
+    <div class="cart-footer" id="cart-footer-section">
+      <div class="cart-total-row">
+        <span>Total:</span>
+        <span class="cart-total-price" id="cart-total-amount">Rp 0</span>
+      </div>
+      <button class="btn btn-primary" id="checkout-btn" style="width: 100%;">Lanjut ke Pembayaran</button>
+    </div>
+  </div>
+
+  <!-- Product Detail Modal -->
+  <div class="modal-overlay" id="product-modal">
+    <div class="modal-box product-modal-box">
+      <button class="close-drawer-btn" id="close-product-modal-btn" aria-label="Tutup Detail Produk" style="position: absolute; right: 16px; top: 16px; z-index: 10; background: white; border-radius: 50%; box-shadow: var(--shadow-sm);">
+        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5">
+          <path d="M18 6L6 18M6 6l12 12" stroke-linecap="round" stroke-linejoin="round"/>
+        </svg>
+      </button>
+      <div class="product-modal-grid">
+        <div class="product-modal-img-wrapper">
+          <img src="" alt="" class="product-modal-img" id="p-modal-img">
+        </div>
+        <div class="product-modal-details">
+          <h3 class="product-modal-title" id="p-modal-title">Nama Produk</h3>
+          <span class="product-modal-price" id="p-modal-price">Rp 0</span>
+          
+          <!-- Color Options (if applicable) -->
+          <div class="color-selector" id="p-modal-color-selector" style="display: none;">
+            <span class="form-label">Pilih Warna:</span>
+            <div class="color-options" id="p-modal-color-options">
+              <!-- Rendered dynamically -->
+            </div>
+          </div>
+          
+          <p class="product-modal-desc" id="p-modal-desc">Deskripsi lengkap produk...</p>
+          
+          <div class="product-modal-specs">
+            <h4 class="specs-title">Detail Spesifikasi:</h4>
+            <ul class="specs-list" id="p-modal-specs-list">
+              <!-- Rendered dynamically -->
+            </ul>
+          </div>
+          
+          <button class="btn btn-primary" id="p-modal-add-btn" style="width: 100%; margin-top: 10px;">Tambah ke Keranjang 🛍️</button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Checkout Form Modal -->
+  <div class="modal-overlay" id="checkout-modal">
+    <div class="modal-box">
+      <div class="modal-header">
+        <h3 class="modal-title">Data Pengiriman 🚚</h3>
+        <button class="close-drawer-btn" id="close-checkout-modal-btn" aria-label="Tutup Form Checkout">
+          <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+            <path d="M18 6L6 18M6 6l12 12" stroke-linecap="round" stroke-linejoin="round"/>
+          </svg>
+        </button>
+      </div>
+      <form id="checkout-form" onsubmit="return false;">
+        <div class="form-group">
+          <label for="c-name" class="form-label">Nama Lengkap</label>
+          <input type="text" id="c-name" class="form-input" placeholder="Masukkan nama penerima..." required>
+        </div>
+        <div class="form-group">
+          <label for="c-phone" class="form-label">Nomor WhatsApp</label>
+          <input type="tel" id="c-phone" class="form-input" placeholder="Contoh: 08123456789..." required>
+        </div>
+        <div class="form-group">
+          <label for="c-address" class="form-label">Alamat Pengiriman Lengkap</label>
+          <textarea id="c-address" class="form-input form-textarea" placeholder="Tuliskan nama jalan, nomor rumah, RT/RW, kecamatan, kota/kabupaten..." required></textarea>
+        </div>
+        <div class="form-group">
+          <label for="c-courier" class="form-label">Jasa Pengiriman</label>
+          <select id="c-courier" class="form-input form-select" required>
+            <option value="J&T Express">J&T Express (Rekomendasi)</option>
+            <option value="Sicepat Reguler">Sicepat Reguler</option>
+            <option value="JNE Reguler">JNE Reguler</option>
+            <option value="Grab/Gojek Instant">Grab / Gojek Instant (Khusus Jakarta)</option>
+          </select>
+        </div>
+        <button type="submit" class="btn btn-primary" id="submit-checkout-btn" style="width: 100%; margin-top: 10px;">Kirim Pesanan ke WhatsApp 📱</button>
+      </form>
+    </div>
+  </div>
+
+  <script type="module" src="/src/main.js"></script>
+</body>
+</html>
