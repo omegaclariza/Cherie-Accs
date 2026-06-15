@@ -19,10 +19,15 @@ export function addToCart(product, selectedColor = '') {
   if (existingItemIndex > -1) {
     cart[existingItemIndex].quantity += 1;
   } else {
+    let defaultColor = '';
+    const colorDetail = product.details.find(d => d.startsWith('Warna:'));
+    if (colorDetail) {
+      defaultColor = colorDetail.replace('Warna: ', '').split(', ')[0];
+    }
     cart.push({
       ...product,
       quantity: 1,
-      selectedColor: selectedColor || (product.details[2] && product.details[2].startsWith('Warna:') ? product.details[2].replace('Warna: ', '').split(', ')[0] : '')
+      selectedColor: selectedColor || defaultColor
     });
   }
   

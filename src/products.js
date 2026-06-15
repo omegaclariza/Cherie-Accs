@@ -110,5 +110,103 @@ export const products = [
       "Bahan Rantai: Titanium Steel (sangat tahan karat & tidak luntur)",
       "Vibe: Elegan, manis, vintage-casual"
     ]
+  },
+  {
+    id: "jepitan-coquette-bow",
+    name: "Coquette Satin Bow Clip",
+    category: "jepitan",
+    price: 29000,
+    image: "/jepitan_coquette_bow.png",
+    description: "Jepitan rambut pita satin dengan gaya Coquette Aesthetic yang sangat manis. Menghadirkan sentuhan romantis dan anggun ala vintage Paris-girl untuk daily hair styling-mu.",
+    details: [
+      "Ukuran: Medium (8 cm)",
+      "Bahan: High Quality Premium Satin & Metal Clip",
+      "Warna: Soft Pink, Ivory White, Midnight Black, Lilac",
+      "Gaya: Coquette Aesthetic / Feminine"
+    ]
+  },
+  {
+    id: "bando-puffy-bubble",
+    name: "Korean Puffy Bubble Headband",
+    category: "bando",
+    price: 35000,
+    image: "/bando_puffy_bubble.png",
+    description: "Bando puffy busa tebal bergaya Korea yang sangat viral di media sosial. Sangat empuk, ringan, dan pas untuk menahan rambut saat skincare routine maupun sebagai aksen OOTD yang gemas.",
+    details: [
+      "Ketebalan: 3 cm",
+      "Bahan: Soft Terry Fabric & Lightweight Sponge",
+      "Warna: Baby Pink, Sky Blue, Matcha Green, Clean White",
+      "Karakteristik: Ergonomis, elastis, tidak menekan kepala"
+    ]
+  },
+  {
+    id: "jepitan-bintang-y2k",
+    name: "Y2K Retro Silver Star Clips",
+    category: "jepitan",
+    price: 22000,
+    image: "/jepitan_bintang_y2k.png",
+    description: "Set jepitan rambut snap metal berbentuk bintang berwarna perak bergaya Y2K. Memberikan aksen street-style yang trendi, berani, dan retro untuk melengkapi penampilan kasualmu.",
+    details: [
+      "Isi: 2 pcs jepitan bintang",
+      "Bahan: Stainless Steel Alloy",
+      "Warna: Metallic Silver",
+      "Gaya: Y2K Cyber / Retro Streetwear"
+    ]
+  },
+  {
+    id: "kalung-lucky-clover",
+    name: "Lucky Four-Leaf Clover Necklace",
+    category: "kalung",
+    price: 98000,
+    image: "/kalung_lucky_clover.png",
+    description: "Kalung rantai titanium steel berlapis emas 18k dengan pendant daun semanggi kelopak empat (clover) dua sisi. Sangat berkelas dan membawa kesan mewah yang klasik.",
+    details: [
+      "Panjang Rantai: 40 cm + 5 cm extension",
+      "Liontin: Double-sided Mother of Pearl / Onyx shell",
+      "Warna: Obsidian Black, Pearl White, Emerald Green",
+      "Bahan Rantai: Titanium Steel 316L (Anti-Karat & Hypoallergenic)"
+    ]
+  },
+  {
+    id: "gelang-beaded-y2k",
+    name: "Y2K Pastel Beaded Charm Bracelet",
+    category: "gelang",
+    price: 32000,
+    image: "/gelang_beaded_y2k.png",
+    description: "Gelang manik-manik pastel hand-crafted dengan paduan gantungan bintang akrilik transparan dan mutiara mini yang playful. Sangat cocok untuk mengekspresikan gaya kasual yang ceria.",
+    details: [
+      "Panjang Gelang: 15 cm + 3 cm adjustable chain",
+      "Bahan: Acrylic Pastel Beads & Elastic Cord",
+      "Warna: Pastel Rainbow, Candy Pink, Ocean Blue",
+      "Gaya: Playful Y2K / Harajuku-casual"
+    ]
+  },
+  {
+    id: "jepitan-pearl-claw",
+    name: "Elegant Pearl Claw Clip",
+    category: "jepitan",
+    price: 42000,
+    image: "/jepitan_pearl_claw.png",
+    description: "Jedai rambut logam berlapis emas dengan deretan hiasan mutiara putih yang anggun. Cengkeraman kuat untuk gaya french twist atau half-up yang classy.",
+    details: [
+      "Ukuran: Large (10 cm)",
+      "Bahan: Gold-Plated Alloy & Premium Faux Pearls",
+      "Warna: Pearlescent White",
+      "Cengkeraman: Kuat, cocok untuk rambut tebal"
+    ]
+  },
+  {
+    id: "gelang-starry-double",
+    name: "Double-Layer Starry Silver Chain Bracelet",
+    category: "gelang",
+    price: 75000,
+    image: "/gelang_starry_double.png",
+    description: "Gelang rantai ganda berbahan sterling silver 925 dengan detail liontin bintang kecil berkilau dan manik-manik perak minimalis yang sangat modern dan trendi.",
+    details: [
+      "Panjang: 16 cm + 3.5 cm extension chain",
+      "Bahan: Sterling Silver 925 with Platinum Plating",
+      "Warna: Bright Silver",
+      "Gaya: Starry Minimalist / Layered chic"
+    ]
   }
 ];

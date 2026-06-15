@@ -5,32 +5,32 @@ export function getStylistRecommendation(hairLength, occasion) {
 
   if (occasion === "casual") {
     if (hairLength === "panjang") {
-      title = "Effortless Summer Chic ✨";
-      description = "Untuk rambut panjang dan tebal, cepol rambutmu tinggi-tinggi menggunakan *Aesthetic Daisy Claw Clip* jumbo kami agar nyaman bebas gerah seharian. Sempurnakan dengan *Graceful Thin Bangle* di pergelangan tangan untuk sentuhan berkilau yang kasual namun manis.";
-      recommendedIds = ["jepitan-daisy", "gelang-bangle"];
+      title = "Coquette Aesthetic Chill ✨";
+      description = "Untuk gaya kasual yang santai namun super manis, ikat sebagian rambut panjangmu ke belakang (half-up style) menggunakan *Coquette Satin Bow Clip* pink kami yang sedang sangat tren. Padukan dengan gelang rantai ganda *Double-Layer Starry Silver Chain Bracelet* untuk kilau kasual yang chic.";
+      recommendedIds = ["jepitan-coquette-bow", "gelang-starry-double"];
     } else {
-      title = "Casual Romantic Vibe 🌸";
-      description = "Gaya santai yang tetap memancarkan aura manis. Jepit sebagian rambutmu dengan *Classic Matte Claw Clip* (half-up do), lalu tambahkan *Graceful Thin Bangle* untuk menonjolkan keindahan jemarimu saat nongkrong santai.";
-      recommendedIds = ["jepitan-minimalis", "gelang-bangle"];
+      title = "Y2K Playful Vibe 👾";
+      description = "Rambut pendekmu akan tampak sangat playful dan kekinian! Berikan aksen jepit bintang perak *Y2K Retro Silver Star Clips* pada bagian samping poni rambut, lalu pasangkan dengan gelang manik *Y2K Pastel Beaded Charm Bracelet* untuk menyempurnakan gaya street-style kasualmu.";
+      recommendedIds = ["jepitan-bintang-y2k", "gelang-beaded-y2k"];
     }
   } else if (occasion === "date") {
     if (hairLength === "pendek") {
-      title = "Sweet Heart Date Night 💕";
-      description = "Rambut pendekmu akan terlihat sangat manis dengan volume instan dari *Padded Velvet Headband* warna rose gold. Padukan dengan kalung *Chérie Sweet Heart* untuk mengisi area leher secara halus dan romantis, pasti bikin pasangan terpesona!";
-      recommendedIds = ["bando-velvet", "kalung-sweet-heart"];
+      title = "Cute Korean Date Look 💖";
+      description = "Tampil menggemaskan dan rapi saat kencan! Gunakan *Korean Puffy Bubble Headband* untuk memberikan volume instan yang manis pada rambut pendekmu. Padukan dengan kalung semanggi legendaris *Lucky Four-Leaf Clover Necklace* yang memikat hati.";
+      recommendedIds = ["bando-puffy-bubble", "kalung-lucky-clover"];
     } else {
-      title = "Elegant Date Muse 🌹";
-      description = "Tampil memikat dengan mengurai rambut indahmu yang dipercantik oleh *Pearl Blossom Headband*. Lengkapi look romantis ini dengan *Aurora Rose Gold Chain Bracelet* yang berkedip lembut mengikuti setiap gerakan manismu.";
-      recommendedIds = ["bando-pearl", "gelang-aurora"];
+      title = "Elegant Romantic Muse 🌹";
+      description = "Tampil memikat dengan tatanan rambut french twist menggunakan jepitan mutiara mewah *Elegant Pearl Claw Clip*. Lengkapi look romantis berkelas ini dengan kalung indah *Lucky Four-Leaf Clover Necklace* yang berkilau anggun.";
+      recommendedIds = ["jepitan-pearl-claw", "kalung-lucky-clover"];
     }
   } else if (occasion === "kerja") {
     title = "Minimalist Professional 💼";
-    description = "Gaya bersih, rapi, dan percaya diri untuk mendukung produktivitasmu. Gunakan *Classic Matte Claw Clip* untuk merapikan rambut ke belakang dengan gaya french twist. Sempurnakan penampilan profesionalmu dengan *Minimalist Pearl Drop Necklace* yang elegan namun bersahaja.";
+    description = "Gaya bersih, rapi, dan percaya diri untuk menunjang hari kerjamu. Gunakan *Classic Matte Claw Clip* untuk merapikan rambut ke belakang dalam french twist minimalis. Sempurnakan penampilan profesionalmu dengan *Minimalist Pearl Drop Necklace* yang bersahaja namun elegan.";
     recommendedIds = ["jepitan-minimalis", "kalung-pearl-drop"];
   } else if (occasion === "pesta") {
     title = "Glow of the Night ✨";
-    description = "Siap menjadi pusat perhatian di pesta pernikahan atau acara spesial! Gunakan bando mutiara *Pearl Blossom Headband* yang berkilau layaknya mahkota kecil, dan pasangkan dengan gelang premium berlapis emas *Aurora Rose Gold Chain Bracelet* untuk kilauan kemewahan yang utuh.";
-    recommendedIds = ["bando-pearl", "gelang-aurora"];
+    description = "Siap menjadi sorotan utama di pesta spesial! Tata rambutmu dengan gaya updo berhiaskan *Elegant Pearl Claw Clip* bermutiara mewah, lalu pasangkan dengan *Double-Layer Starry Silver Chain Bracelet* perak berkilau yang memberikan nuansa glamor modern.";
+    recommendedIds = ["jepitan-pearl-claw", "gelang-starry-double"];
   }
 
   return {
