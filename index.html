@@ -9,6 +9,7 @@
   <link rel="stylesheet" href="/src/style.css">
 </head>
 <body>
+  <div id="app-wrapper" style="display: none;">
 
   <!-- Header & Navbar -->
   <header class="header" id="main-header">
@@ -26,6 +27,24 @@
       </nav>
       
       <div class="nav-actions">
+        <!-- User Profile/Login Widget -->
+        <div class="user-profile-widget" id="user-profile-widget">
+          <button class="login-nav-btn" id="login-nav-btn" aria-label="Masuk ke Akun">Masuk</button>
+          
+          <div class="user-dropdown" id="user-dropdown" style="display: none;">
+            <button class="profile-avatar-btn" id="profile-avatar-btn" aria-label="Menu Profil">
+              <span class="avatar-initial" id="avatar-initial">U</span>
+            </button>
+            <div class="dropdown-menu" id="dropdown-menu">
+              <div class="dropdown-info">
+                <span class="user-name-display" id="user-name-display">Guest</span>
+                <span class="user-email-display" id="user-email-display">guest@example.com</span>
+              </div>
+              <button class="dropdown-item logout-btn" id="logout-btn">Keluar 🚪</button>
+            </div>
+          </div>
+        </div>
+
         <button class="cart-icon-btn" id="open-cart-btn" aria-label="Buka Keranjang Belanja">
           <svg class="cart-icon" viewBox="0 0 24 24">
             <path d="M9 22a1 1 0 100-2 1 1 0 000 2zM20 22a1 1 0 100-2 1 1 0 000 2z" fill="currentColor"/>
@@ -386,6 +405,96 @@
         </div>
         <button type="submit" class="btn btn-primary" id="submit-checkout-btn" style="width: 100%; margin-top: 10px;">Kirim Pesanan ke WhatsApp 📱</button>
       </form>
+    </div>
+  </div>
+  </div> <!-- Closes #app-wrapper -->
+
+  <!-- Fullscreen Gated Auth Page -->
+  <div class="auth-page" id="auth-page" style="display: flex;">
+    <div class="auth-container">
+      
+      <!-- Showcase Side (Hidden on mobile) -->
+      <div class="auth-showcase">
+        <div class="auth-showcase-overlay"></div>
+        <div class="auth-showcase-content">
+          <div class="auth-brand">
+            <span class="auth-logo-text">Chérie Accs</span>
+            <span class="auth-logo-sparkle">✨</span>
+          </div>
+          <h2 class="auth-showcase-title">Elevate Your Daily Look</h2>
+          <p class="auth-showcase-desc">
+            Temukan sentuhan pesona estetika ala Korea dan kilau elegan minimalis untuk menyempurnakan gaya harianmu.
+          </p>
+          <div class="auth-floating-badge">
+            <div class="badge-icon">💖</div>
+            <div class="badge-info">
+              <span class="badge-title">Handpicked Quality</span>
+              <span class="badge-desc">Dibuat dengan penuh cinta & kenyamanan tinggi</span>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Form Side -->
+      <div class="auth-form-container">
+        <div class="auth-form-card">
+          <!-- Logo & Header for Form (Visible on Mobile) -->
+          <div class="auth-form-header">
+            <div class="auth-logo-mobile">
+              <span class="auth-logo-text">Chérie Accs</span>
+              <span class="auth-logo-sparkle">✨</span>
+            </div>
+            <h3 class="auth-title" id="auth-title">Selamat Datang</h3>
+            <p class="auth-subtitle" id="auth-subtitle">Masuk untuk melihat koleksi aksesoris tercantik.</p>
+          </div>
+
+          <!-- Tab Switcher -->
+          <div class="auth-tabs">
+            <button class="auth-tab-btn active" id="auth-tab-login-btn">Masuk</button>
+            <button class="auth-tab-btn" id="auth-tab-register-btn">Daftar</button>
+          </div>
+
+          <!-- Login Form -->
+          <form id="auth-login-form" class="auth-form-view active" onsubmit="return false;">
+            <div class="form-group">
+              <label for="auth-l-email" class="form-label">Email</label>
+              <input type="email" id="auth-l-email" class="form-input" placeholder="contoh@domain.com" required>
+            </div>
+            <div class="form-group">
+              <label for="auth-l-password" class="form-label">Kata Sandi</label>
+              <input type="password" id="auth-l-password" class="form-input" placeholder="Masukkan kata sandi..." required>
+            </div>
+            <div class="auth-options">
+              <label class="remember-me-label">
+                <input type="checkbox" id="auth-l-remember" class="form-checkbox" checked> Ingat Saya
+              </label>
+            </div>
+            <button type="submit" class="btn btn-primary btn-auth-submit" style="width: 100%; margin-top: 8px;">Masuk ke Akun</button>
+          </form>
+
+          <!-- Register Form -->
+          <form id="auth-register-form" class="auth-form-view" onsubmit="return false;">
+            <div class="form-group">
+              <label for="auth-r-name" class="form-label">Nama Lengkap</label>
+              <input type="text" id="auth-r-name" class="form-input" placeholder="Nama lengkap Anda..." required>
+            </div>
+            <div class="form-group">
+              <label for="auth-r-email" class="form-label">Email</label>
+              <input type="email" id="auth-r-email" class="form-input" placeholder="email@domain.com" required>
+            </div>
+            <div class="form-group">
+              <label for="auth-r-password" class="form-label">Kata Sandi</label>
+              <input type="password" id="auth-r-password" class="form-input" placeholder="Minimal 6 karakter..." required minlength="6">
+            </div>
+            <div class="form-group">
+              <label for="auth-r-confirm-password" class="form-label">Konfirmasi Kata Sandi</label>
+              <input type="password" id="auth-r-confirm-password" class="form-input" placeholder="Ulangi kata sandi..." required>
+            </div>
+            <button type="submit" class="btn btn-primary btn-auth-submit" style="width: 100%; margin-top: 8px;">Daftar Akun Baru</button>
+          </form>
+        </div>
+      </div>
+      
     </div>
   </div>
 

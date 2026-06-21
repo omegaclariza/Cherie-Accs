@@ -7,7 +7,8 @@ import {
   getCartTotal, 
   getCartCount, 
   registerUIUpdateCallback, 
-  checkoutViaWhatsApp 
+  checkoutViaWhatsApp,
+  showToast
 } from './cart.js';
 import { getStylistRecommendation } from './widget.js';
 
@@ -22,6 +23,30 @@ const cartTotalAmount = document.getElementById('cart-total-amount');
 const cartBadgeCount = document.getElementById('cart-badge-count');
 const checkoutBtn = document.getElementById('checkout-btn');
 const cartFooterSection = document.getElementById('cart-footer-section');
+
+// Gated Auth & Profile Elements
+const appWrapper = document.getElementById('app-wrapper');
+const authPage = document.getElementById('auth-page');
+
+const loginNavBtn = document.getElementById('login-nav-btn');
+const userDropdown = document.getElementById('user-dropdown');
+const profileAvatarBtn = document.getElementById('profile-avatar-btn');
+const avatarInitial = document.getElementById('avatar-initial');
+const userNameDisplay = document.getElementById('user-name-display');
+const userEmailDisplay = document.getElementById('user-email-display');
+const logoutBtn = document.getElementById('logout-btn');
+
+const authTabLoginBtn = document.getElementById('auth-tab-login-btn');
+const authTabRegisterBtn = document.getElementById('auth-tab-register-btn');
+const authLoginForm = document.getElementById('auth-login-form');
+const authRegisterForm = document.getElementById('auth-register-form');
+
+const authLEmailInput = document.getElementById('auth-l-email');
+const authLPasswordInput = document.getElementById('auth-l-password');
+const authRNameInput = document.getElementById('auth-r-name');
+const authREmailInput = document.getElementById('auth-r-email');
+const authRPasswordInput = document.getElementById('auth-r-password');
+const authRConfirmPasswordInput = document.getElementById('auth-r-confirm-password');
 
 // Product Detail Modal Elements
 const productModal = document.getElementById('product-modal');
@@ -63,6 +88,8 @@ document.addEventListener('DOMContentLoaded', () => {
   initStylistWidget();
   initCartListeners();
   initScrollHeader();
+  initLoginListeners();
+  checkUserSession();
   
   // Register cart UI updater callback
   registerUIUpdateCallback(updateCartUI);
@@ -313,6 +340,13 @@ function initCartListeners() {
   checkoutBtn.addEventListener('click', () => {
     if (getCart().length === 0) return;
     closeCart();
+    
+    // Autofill name if user is logged in
+    const activeUser = JSON.parse(localStorage.getItem('cherie_active_user')) || JSON.parse(sessionStorage.getItem('cherie_active_user'));
+    if (activeUser) {
+      document.getElementById('c-name').value = activeUser.name;
+    }
+    
     checkoutModal.classList.add('active');
     document.body.style.overflow = 'hidden';
   });
@@ -416,5 +450,152 @@ function updateCartUI() {
     });
     
     cartItemsContainer.appendChild(itemEl);
+  });
+}
+
+// Database simulation: Initialize default users if not present
+function getSimulatedUsers() {
+  let users = JSON.parse(localStorage.getItem('cherie_users'));
+  if (!users) {
+    users = [
+      { name: "Amelia S.", email: "amelia@example.com", password: "password123" },
+      { name: "Clara D.", email: "clara@example.com", password: "password123" }
+    ];
+    localStorage.setItem('cherie_users', JSON.stringify(users));
+  }
+  return users;
+}
+
+// Check session on load
+function checkUserSession() {
+  const activeUser = JSON.parse(localStorage.getItem('cherie_active_user')) || JSON.parse(sessionStorage.getItem('cherie_active_user'));
+  if (activeUser) {
+    setLoggedInState(activeUser);
+    appWrapper.style.display = 'block';
+    authPage.style.display = 'none';
+    document.body.style.overflow = '';
+  } else {
+    setLoggedOutState();
+    appWrapper.style.display = 'none';
+    authPage.style.display = 'flex';
+    document.body.style.overflow = 'hidden';
+  }
+}
+
+// Set UI to logged in state
+function setLoggedInState(user) {
+  loginNavBtn.style.display = 'none';
+  userDropdown.style.display = 'block';
+  avatarInitial.textContent = user.name ? user.name.charAt(0).toUpperCase() : 'U';
+  userNameDisplay.textContent = user.name || 'User';
+  userEmailDisplay.textContent = user.email || '';
+}
+
+// Set UI to logged out state
+function setLoggedOutState() {
+  loginNavBtn.style.display = 'block';
+  userDropdown.style.display = 'none';
+}
+
+function initLoginListeners() {
+  // Ensure default users exist
+  getSimulatedUsers();
+
+  // Mobile/click toggle for user dropdown
+  profileAvatarBtn.addEventListener('click', (e) => {
+    e.stopPropagation();
+    userDropdown.classList.toggle('active');
+  });
+
+  document.addEventListener('click', () => {
+    userDropdown.classList.remove('active');
+  });
+
+  // Tab switcher
+  authTabLoginBtn.addEventListener('click', () => switchToTab('login'));
+  authTabRegisterBtn.addEventListener('click', () => switchToTab('register'));
+
+  function switchToTab(tab) {
+    if (tab === 'login') {
+      authTabLoginBtn.classList.add('active');
+      authTabRegisterBtn.classList.remove('active');
+      authLoginForm.classList.add('active');
+      authRegisterForm.classList.remove('active');
+    } else {
+      authTabLoginBtn.classList.remove('active');
+      authTabRegisterBtn.classList.add('active');
+      authLoginForm.classList.remove('active');
+      authRegisterForm.classList.add('active');
+    }
+  }
+
+  // Handle Login form submit
+  authLoginForm.addEventListener('submit', (e) => {
+    e.preventDefault();
+    const email = authLEmailInput.value.trim().toLowerCase();
+    const password = authLPasswordInput.value;
+    const rememberMe = document.getElementById('auth-l-remember').checked;
+
+    const users = getSimulatedUsers();
+    const foundUser = users.find(u => u.email.toLowerCase() === email && u.password === password);
+
+    if (foundUser) {
+      // Save session
+      const userSession = { name: foundUser.name, email: foundUser.email };
+      if (rememberMe) {
+        localStorage.setItem('cherie_active_user', JSON.stringify(userSession));
+      } else {
+        sessionStorage.setItem('cherie_active_user', JSON.stringify(userSession));
+      }
+
+      checkUserSession();
+      showToast(`Selamat datang kembali, ${foundUser.name}! 💕`);
+    } else {
+      showToast("Email atau kata sandi salah. ❌");
+    }
+  });
+
+  // Handle Register form submit
+  authRegisterForm.addEventListener('submit', (e) => {
+    e.preventDefault();
+    const name = authRNameInput.value.trim();
+    const email = authREmailInput.value.trim().toLowerCase();
+    const password = authRPasswordInput.value;
+    const confirmPassword = authRConfirmPasswordInput.value;
+
+    // Validation
+    if (password !== confirmPassword) {
+      showToast("Konfirmasi kata sandi tidak cocok. ❌");
+      return;
+    }
+
+    const users = getSimulatedUsers();
+    const emailExists = users.some(u => u.email.toLowerCase() === email);
+
+    if (emailExists) {
+      showToast("Email sudah terdaftar. Gunakan email lain atau silakan masuk. ❌");
+      return;
+    }
+
+    // Save new user
+    const newUser = { name, email, password };
+    users.push(newUser);
+    localStorage.setItem('cherie_users', JSON.stringify(users));
+
+    showToast("Pendaftaran berhasil! Silakan masuk dengan akun baru Anda. ✨");
+    
+    // Switch to login tab and prefill email
+    authRegisterForm.reset();
+    switchToTab('login');
+    authLEmailInput.value = email;
+    authLPasswordInput.focus();
+  });
+
+  // Handle Logout
+  logoutBtn.addEventListener('click', () => {
+    localStorage.removeItem('cherie_active_user');
+    sessionStorage.removeItem('cherie_active_user');
+    checkUserSession();
+    showToast("Anda telah keluar. Sampai jumpa lagi! 👋");
   });
 }

@@ -68,7 +68,7 @@ export function getCartCount() {
 }
 
 // Visual Toast notification helper
-function showToast(message) {
+export function showToast(message) {
   const existingToast = document.querySelector('.cherie-toast');
   if (existingToast) {
     existingToast.remove();
